@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap');
+
+        * {
+            padding: 0;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            animation: fadeInPage 0.5s ease-in-out;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== Navbar Styles ===== */
+        nav {
+            width: 100%;
+            height: 10vh;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: transparent;
+        }
+
+        .nav-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #0FB0AC;
+            text-shadow: 0 0 10px #0FB0AC;
+        }
+
+        .hamburg, .cancel {
+            cursor: pointer;
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            color: white;
+            display: none;
+            font-size: clamp(2.5rem, 0.5rem + 5vw, 3rem);
+        }
+
+        .nav-container .links {
+            display: flex;
+        }
+
+        .nav-container .links a {
+            position: relative;
+            font-size: 1.4rem;
+            color: white;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: 550;
+            transition: 0.3s linear;
+            cursor: pointer;
+        }
+
+        .nav-container .links a::before {
+            position: absolute;
+            content: "";
+            bottom: -3px;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background-color: #0FB0AC;
+            transition: 0.2s linear;
+        }
+
+        .nav-container .links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-container .links a:hover {
+            color: #0FB0AC;
+        }
+
+        .dropdown {
+            z-index: 100;
+            position: absolute;
+            top: 0;
+            transform: translateY(-500px);
+            width: 100%;
+            height: auto;
+            backdrop-filter: blur(4px) brightness(40%);
+            box-shadow: 0 0 20px black;
+            transition: 0.2s linear;
+        }
+
+        .dropdown .links a {
+            display: flex;
+            color: white;
+            text-decoration: none;
+            justify-content: center;
+            padding: 15px 0;
+            align-items: center;
+            transition: 0.2s linear;
+            cursor: pointer;
+        }
+
+        .dropdown .links a:hover {
+            background-color: #0FB0AC;
+        }
+
+        /* ===== Sections ===== */
+        .page-section {
+            width: 100%;
+            height: 90vh;
+            transition: all 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .hidden-section {
+            display: none;
+        }
+
+        /* ===== Home Section ===== */
+        .main-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        /* ===== Floating Images Around Main Image ===== */
+        .floating-images-container {
+            position: relative;
+            width: 450px;
+            height: 450px;
+        }
+
+        .main-container .image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 0 50px #0512cc;
+        }
+
+        .main-container .image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .main-container .image:hover {
+            animation: animate 1.5s ease-in-out infinite;
+        }
+
+        @keyframes animate {
+            0% { scale: 1; }
+            50% { scale: 1.05; }
+            100% { scale: 1; }
+        }
+
+        .floating-img {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(15, 176, 172, 0.5);
+            border: 2px solid rgba(15, 176, 172, 0.6);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .floating-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .floating-img:hover {
+            transform: scale(1.1);
+            border-color: #0FB0AC;
+            box-shadow: 0 0 30px rgba(15, 176, 172, 0.8);
+            z-index: 10;
+        }
+
+        /* مواضع الصور في زوايا مربعة */
+        .floating-img-1 {
+            top: -13px;
+            left: -13px;
+            animation: float1 3s ease-in-out infinite;
+        }
+
+        .floating-img-2 {
+            top: -13px;
+            right: -13px;
+            animation: float2 3.5s ease-in-out infinite;
+        }
+
+        .floating-img-3 {
+            bottom: -13px;
+            left: -13px;
+            animation: float3 4s ease-in-out infinite;
+        }
+
+        .floating-img-4 {
+            bottom: -13px;
+            right: -13px;
+            animation: float4 2.8s ease-in-out infinite;
+        }
+
+        /* أنيميشن الطيران */
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-8px, -8px); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(8px, -8px); }
+        }
+
+        @keyframes float3 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-8px, 8px); }
+        }
+
+        @keyframes float4 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(8px, 8px); }
+        }
+
+        .main-container .content {
+            color: white;
+            width: 40%;
+            min-height: 100px;
+        }
+
+        .content h1 {
+            font-size: clamp(1.5rem, 1.5rem + 5vw, 2.5rem);
+        }
+
+        .content h1 span {
+            color: #3ea4d3;
+            text-shadow: 0 0 10px #3378b8;
+        }
+
+        .content .typewriter {
+            font-size: clamp(1.5rem, 1.5rem + 5vw, 3rem);
+            font-weight: 600;
+        }
+
+        .content .typewriter-text {
+            color: #3EF988;
+            text-shadow: 0 0 10px #3EF988;
+        }
+
+        .social-links i {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 3rem;
+            height: 3rem;
+            background-color: transparent;
+            border: 0.2rem solid #FFFFFF;
+            border-radius: 50%;
+            color: #FFFFFF;
+            margin: 5px 15px;
+            font-size: 1.5rem;
+            transition: 0.2s linear;
+        }
+
+        .social-links i:hover {
+            scale: 1.3;
+            color: black;
+            background-color: #0050fd25;
+            filter: drop-shadow(0 0 10px #0FB0AC);
+        }
+
+        .content button {
+            width: 50%;
+            height: 6vh;
+            margin: 30px;
+            background-color: #1233c4;
+            color: white;
+            border: none;
+            outline: none;
+            font-size: 150%;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: 0.2s linear;
+            cursor: pointer;
+        }
+
+        .content button:hover {
+            scale: 1.1;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            background-color: transparent;
+            font-weight: 700;
+            box-shadow: 0 0 40px #ffffff;
+        }
+
+        /* ===== About Section ===== */
+        #about-section {
+            position: relative;
+            background-image: url('background2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        #about-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 0;
+        }
+
+        .about-container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0;
+            padding: 30px 0 0 117px;
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+
+        .about-content {
+            text-align: left;
+            font-style: italic;
+        }
+
+        .hi-text {
+            font-size: 3.5rem;
+            color: #FFFFFF;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .about-name {
+            color: #0FB0AC;
+            font-weight: 700;
+            text-decoration: underline;
+            font-size: 3.8rem;
+        }
+
+        .about-description {
+            font-size: 1.3rem;
+            color: #FFFFFF;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .about-details {
+            margin-top: 30px;
+        }
+
+        .detail-item {
+            margin-bottom: 18px;
+            font-size: 1.2rem;
+            color: #FFFFFF;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #0FB0AC;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .detail-value {
+            color: #FFFFFF;
+            font-size: 1.2rem;
+        }
+
+        /* ===== زر الترجمة ===== */
+        .translate-btn {
+            background: transparent;
+            border: 2px solid #0FB0AC;
+            color: #0FB0AC;
+            padding: 6px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 15px;
+        }
+
+        .translate-btn:hover {
+            background: #0FB0AC;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* ===== Services Chat Bot Section ===== */
+        .services-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 20px;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(15, 176, 172, 0.3);
+            border: 1px solid rgba(15, 176, 172, 0.5);
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #0FB0AC, #0a8a87);
+            padding: 15px 20px;
+            text-align: center;
+        }
+
+        .chat-header h2 {
+            color: white;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .bot-message {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            animation: fadeInMsg 0.3s ease;
+        }
+
+        .bot-avatar {
+            width: 35px;
+            height: 35px;
+            background: #0FB0AC;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .bot-text {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 12px 18px;
+            border-radius: 20px;
+            border-top-left-radius: 5px;
+            color: white;
+            max-width: 80%;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .user-message {
+            display: flex;
+            justify-content: flex-end;
+            animation: fadeInMsg 0.3s ease;
+        }
+
+        .user-text {
+            background: #0FB0AC;
+            padding: 12px 18px;
+            border-radius: 20px;
+            border-top-right-radius: 5px;
+            color: white;
+            max-width: 80%;
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeInMsg {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .options-area {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .options-title {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .options-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .option-btn {
+            background: rgba(15, 176, 172, 0.2);
+            border: 1px solid #0FB0AC;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .option-btn:hover {
+            background: #0FB0AC;
+            transform: scale(1.05);
+        }
+
+        .typing {
+            display: flex;
+            gap: 5px;
+            padding: 12px 18px;
+        }
+
+        .typing span {
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing span:nth-child(2) { animation-delay: 0.2s; }
+        .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+            30% { transform: translateY(-10px); opacity: 1; }
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-messages::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #0FB0AC;
+            border-radius: 10px;
+        }
+
+        /* ===== Animations ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeOutDown {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(30px); }
+        }
+        .animate-in { animation: fadeInUp 0.5s ease forwards; }
+        .animate-out { animation: fadeOutDown 0.3s ease forwards; }
+        .hidden-section { display: none; }
+
+        /* ===== Responsive ===== */
+        @media (max-width:884px) {
+            nav .logo {
+                position: absolute;
+                top: 16px;
+                left: 15px;
+                font-size: 1.8rem;
+            }
+            .main-container {
+                display: flex;
+                flex-direction: column;
+            }
+            .nav-container .links {
+                display: none;
+            }
+            .hamburg, .cancel {
+                display: block;
+            }
+            .main-container .content {
+                width: 80%;
+            }
+            .social-links i {
+                width: 2.5rem;
+                height: 2.5rem;
+                font-size: 1.5rem;
+            }
+            .floating-images-container {
+                width: 300px;
+                height: 300px;
+            }
+            .floating-img {
+                width: 70px;
+                height: 70px;
+            }
+            .floating-img-1 { top: -25px; left: -25px; }
+            .floating-img-2 { top: -25px; right: -25px; }
+            .floating-img-3 { bottom: -25px; left: -25px; }
+            .floating-img-4 { bottom: -25px; right: -25px; }
+            .about-container {
+                padding: 80px 20px 20px 20px;
+            }
+            .hi-text {
+                font-size: 2rem;
+            }
+            .about-name {
+                font-size: 2.2rem;
+            }
+            .about-description {
+                font-size: 1rem;
+            }
+            .detail-item, .detail-label, .detail-value {
+                font-size: 0.9rem;
+            }
+            .services-wrapper {
+                padding-top: 10px;
+            }
+            .chat-container {
+                max-width: 95%;
+            }
+            .chat-messages {
+                height: 350px;
+            }
+            .option-btn {
+                padding: 6px 12px;
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (max-width:550px) {
+            .floating-images-container {
+                width: 250px;
+                height: 250px;
+            }
+            .floating-img {
+                width: 55px;
+                height: 55px;
+            }
+            .floating-img-1 { top: -15px; left: -15px; }
+            .floating-img-2 { top: -15px; right: -15px; }
+            .floating-img-3 { bottom: -15px; left: -15px; }
+            .floating-img-4 { bottom: -15px; right: -15px; }
+        }
+
+        @media (max-width:440px) {
+            .main-container .image {
+                width: 250px;
+                height: 250px;
+                margin-bottom: 0px;
+            }
+            .main-container .content {
+                width: 80%;
+            }
+            .main-container button {
+                margin-top: 15px;
+            }
+            .services-wrapper {
+                padding-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo" data-aos="zoom-in" data-aos-duration="1500">
+                Daniel <span>portfolio</span>
+            </div>
+            <div class="links">
+                <div class="link" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="100"><a onclick="showHome(); return false;">Home</a></div>
+                <div class="link" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="200"><a onclick="showAbout(); return false;">About</a></div>
+                <div class="link" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400"><a onclick="showServices(); return false;">Chat Bot</a></div>
+            </div>
+            <i class="fa-solid fa-bars hamburg" onclick="hamburg()"></i>
+        </div>
+        <div class="dropdown">
+            <div class="links">
+                <a onclick="showHome(); return false;">Home</a>
+                <a onclick="showAbout(); return false;">About</a>
+                <a onclick="showServices(); return false;">Chat bot</a>
+                <a href="tel:+201224743204">Call me📞</a>
+                <i class="fa-solid fa-xmark cancel" onclick="cancel()"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HOME SECTION ===== -->
+    <div id="home-section" class="page-section">
+        <div class="main-container">
+            <div class="floating-images-container">
+                <div class="image" data-aos="zoom-out" data-aos-duration="3000">
+                    <img src="Dany.png" alt="">
+                </div>
+                
+                <!-- الصور في الزوايا الأربع -->
+                <div class="floating-img floating-img-1" data-aos="fade-down-right" data-aos-duration="1000">
+                    <img src="img1.jpg" alt="image 1">
+                </div>
+                <div class="floating-img floating-img-2" data-aos="fade-down-left" data-aos-duration="1000" data-aos-delay="200">
+                    <img src="img2.jpg" alt="image 2">
+                </div>
+                <div class="floating-img floating-img-3" data-aos="fade-up-right" data-aos-duration="1000" data-aos-delay="400">
+                    <img src="img3.jpg" alt="image 3">
+                </div>
+                <div class="floating-img floating-img-4" data-aos="fade-up-left" data-aos-duration="1000" data-aos-delay="600">
+                    <img src="img4.jpg" alt="image 4">
+                </div>
+            </div>
+            <div class="content">
+                <h1 data-aos="fade-left" data-aos-duration="1500" data-aos-delay="700">Hey I'm <span>Daniel@Hany</span></h1>
+                <div class="typewriter" data-aos="fade-right" data-aos-duration="1500" data-aos-delay="900">
+                    I'm a <span class="typewriter-text"></span><label for="">|</label>
+                </div>
+                <div class="social-links">
+                    <a href="https://wa.me/+201224743204" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="1300"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://www.facebook.com/daniel.hany.603841" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="1400"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/danielhany61/_source=qr" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="1600"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+                <div class="btn" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="1800">
+                    <a href="tel:+201224743204"><button>call me📞</button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <div id="about-section" class="page-section hidden-section">
+        <div class="about-container">
+            <div class="about-content">
+                <p class="hi-text">👋 HI I'm <span class="about-name">Daniel Hany</span></p>
+                <div class="about-description">
+                    I'm a programmer, game developer, and designer with experience creating stunning visual content.
+                    I love turning ideas into beautiful designs that tell a story.
+                    <button class="translate-btn" onclick="translateText()">
+                        <i class="fas fa-language"></i> ترجمة
+                    </button>
+                </div>
+                <div class="about-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Name:</span>
+                        <span class="detail-value">Daniel Hany</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">From:</span>
+                        <span class="detail-value">Egypt</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Email:</span>
+                        <span class="detail-value">dhany0515@gmail.com</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Experience:</span>
+                        <span class="detail-value">4+ Years</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Age:</span>
+                        <span class="detail-value">15 Years old</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">phone number:</span>
+                        <span class="detail-value">+20 1224743204</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SERVICES CHAT BOT SECTION ===== -->
+    <div id="services-section" class="page-section hidden-section">
+        <div class="services-wrapper">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h2>
+                        <i class="fas fa-robot"></i>Chat Bot
+                    </h2>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="bot-message">
+                        <div class="bot-avatar">
+                            <i class="fas fa-robot" style="font-size: 0.9rem;"></i>
+                        </div>
+                        <div class="bot-text">
+                            👋 مرحباً! أنا مساعدك الذكي.<br>
+                            اختر من الأزرار بالأسفل لأي خدمة تريدها.
+                        </div>
+                    </div>
+                </div>
+                <div class="options-area">
+                    <div class="options-title">📌 اختر استفسارك:</div>
+                    <div class="options-buttons" id="optionsButtons">
+                        <button class="option-btn" data-question="time">⏱️ مدة التسليم</button>
+                        <button class="option-btn" data-question="services">🎨 الخدمات المتاحة</button>
+                        <button class="option-btn" data-question="payment">💳 طرق الدفع</button>
+                        <button class="option-btn" data-question="contact">📞 التواصل معي</button>
+                        <button class="option-btn" data-question="portfolio">🖼️ أعمالي السابقة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({offset: 0});
+
+        // ===== Navbar Functions =====
+        function hamburg() {
+            const navbar = document.querySelector(".dropdown")
+            navbar.style.transform = "translateY(0px)"
+        }
+
+        function cancel() {
+            const navbar = document.querySelector(".dropdown")
+            navbar.style.transform = "translateY(-500px)"
+        }
+
+        // ===== Typewriter Effect =====
+        const texts = [
+            "Graphic designer",
+            "DESIGNER",
+            "Arduino programmer",
+            "video editing",
+            "Game Maker",
+            "programer",
+            "Game developer",
+            "AI coding",
+            "Server maker",
+            "Website builder",
+        ]
+
+        let speed = 190;
+        const textElements = document.querySelector(".typewriter-text");
+        let textIndex = 0;
+        let charcterIndex = 0;
+
+        function typeWriter() {
+            if (charcterIndex < texts[textIndex].length) {
+                if (textElements) {
+                    textElements.innerHTML += texts[textIndex].charAt(charcterIndex);
+                }
+                charcterIndex++;
+                setTimeout(typeWriter, speed);
+            } else {
+                setTimeout(eraseText, 1000)
+            }
+        }
+
+        function eraseText() {
+            if (textElements && textElements.innerHTML.length > 0) {
+                textElements.innerHTML = textElements.innerHTML.slice(0, -1);
+                setTimeout(eraseText, 50)
+            } else {
+                textIndex = (textIndex + 1) % texts.length;
+                charcterIndex = 0;
+                setTimeout(typeWriter, 500)
+            }
+        }
+
+        // ===== Section Navigation =====
+        function showHome() {
+            const homeSection = document.getElementById('home-section');
+            const aboutSection = document.getElementById('about-section');
+            const servicesSection = document.getElementById('services-section');
+
+            if (!aboutSection.classList.contains('hidden-section')) {
+                aboutSection.classList.add('animate-out');
+                setTimeout(() => {
+                    aboutSection.classList.add('hidden-section');
+                    aboutSection.classList.remove('animate-out');
+                }, 300);
+            }
+            if (!servicesSection.classList.contains('hidden-section')) {
+                servicesSection.classList.add('animate-out');
+                setTimeout(() => {
+                    servicesSection.classList.add('hidden-section');
+                    servicesSection.classList.remove('animate-out');
+                }, 300);
+            }
+
+            setTimeout(() => {
+                homeSection.classList.remove('hidden-section');
+                homeSection.classList.add('animate-in');
+                setTimeout(() => {
+                    homeSection.classList.remove('animate-in');
+                }, 500);
+                if (typeof AOS !== 'undefined') AOS.refresh();
+            }, 150);
+        }
+
+        function showAbout() {
+            const homeSection = document.getElementById('home-section');
+            const aboutSection = document.getElementById('about-section');
+            const servicesSection = document.getElementById('services-section');
+
+            if (!homeSection.classList.contains('hidden-section')) {
+                homeSection.classList.add('animate-out');
+                setTimeout(() => {
+                    homeSection.classList.add('hidden-section');
+                    homeSection.classList.remove('animate-out');
+                }, 300);
+            }
+            if (!servicesSection.classList.contains('hidden-section')) {
+                servicesSection.classList.add('animate-out');
+                setTimeout(() => {
+                    servicesSection.classList.add('hidden-section');
+                    servicesSection.classList.remove('animate-out');
+                }, 300);
+            }
+
+            setTimeout(() => {
+                aboutSection.classList.remove('hidden-section');
+                aboutSection.classList.add('animate-in');
+                setTimeout(() => {
+                    aboutSection.classList.remove('animate-in');
+                }, 500);
+            }, 150);
+        }
+
+        function showServices() {
+            const homeSection = document.getElementById('home-section');
+            const aboutSection = document.getElementById('about-section');
+            const servicesSection = document.getElementById('services-section');
+
+            if (!homeSection.classList.contains('hidden-section')) {
+                homeSection.classList.add('animate-out');
+                setTimeout(() => {
+                    homeSection.classList.add('hidden-section');
+                    homeSection.classList.remove('animate-out');
+                }, 300);
+            }
+            if (!aboutSection.classList.contains('hidden-section')) {
+                aboutSection.classList.add('animate-out');
+                setTimeout(() => {
+                    aboutSection.classList.add('hidden-section');
+                    aboutSection.classList.remove('animate-out');
+                }, 300);
+            }
+
+            setTimeout(() => {
+                servicesSection.classList.remove('hidden-section');
+                servicesSection.classList.add('animate-in');
+                setTimeout(() => {
+                    servicesSection.classList.remove('animate-in');
+                }, 500);
+                if (typeof AOS !== 'undefined') AOS.refresh();
+            }, 150);
+        }
+
+        // ===== Chat Bot Functions =====
+        const chatMessages = document.getElementById('chatMessages');
+
+        const botResponses = {
+            time: "⏱️ مدة التسليم:\n\n• اي حاجه: 1-3 يوم\nالخدمات السريعة متاحة بطلب خاص 🚀",
+            services: "🎨 الخدمات المتاحة:\n\n✅ تصميم جرافيك\n✅ مطور العاب\n✅ برمجة اردوينو\n✅ تعديل الصور\n✅ تصميم شعارات\n✅ برمجه\n✅ مونتاج فيديو\n✅ برمجة زكاء اصطناعي\n✅ برمجة ويب سيت\n\nتواصل معي لطلب أي خدمة!",
+            payment: "💳 طرق الدفع:\n\n• انستا باي(Inst abay)\n• تحويل بنكي\n• فودافون كاش (مصر)\n\nالدفع 50% مقدم، والباقي بعد الاستلام ✅",
+            contact: "📞 للتواصل معي:\n\n• واتساب: <a href='https://wa.me/201224743204' style='color:#0FB0AC;' target='_blank'>اضغط هنا</a>\n• فيسبوك: Daniel Hany\n• إيميل: dhany0515@gmail.com\n\nأنا في انتظارك! 💬",
+            portfolio: "🖼️ أعمالي السابقة:\n\nيمكنك مشاهدة أعمالي على:\n\n• إنستجرام: <a href='https://instagram.com/danielhany61' style='color:#0FB0AC;' target='_blank'>@danielhany61</a>\n• فيسبوك: <a href='https://facebook.com/daniel.hany.603841' style='color:#0FB0AC;' target='_blank'>Daniel Hany</a>\n\nتواصل معي لطلب أعمال جديدة! ✨"
+        };
+
+        function addUserMessage(text) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'user-message';
+            messageDiv.innerHTML = `<div class="user-text">${text}</div>`;
+            chatMessages.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        function addBotMessage(text, isHtml = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'bot-message';
+            if (isHtml) {
+                messageDiv.innerHTML = `
+                    <div class="bot-avatar">
+                        <i class="fas fa-robot" style="font-size: 0.9rem;"></i>
+                    </div>
+                    <div class="bot-text">${text}</div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="bot-avatar">
+                        <i class="fas fa-robot" style="font-size: 0.9rem;"></i>
+                    </div>
+                    <div class="bot-text">${text.replace(/\n/g, '<br>')}</div>
+                `;
+            }
+            chatMessages.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        function showTyping(callback) {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'bot-message';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="bot-avatar">
+                    <i class="fas fa-robot" style="font-size: 0.9rem;"></i>
+                </div>
+                <div class="bot-text typing">
+                    <span></span><span></span><span></span>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            scrollToBottom();
+
+            setTimeout(() => {
+                const indicator = document.getElementById('typingIndicator');
+                if (indicator) indicator.remove();
+                callback();
+            }, 800);
+        }
+
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function handleQuestion(questionKey, questionText) {
+            addUserMessage(questionText);
+
+            showTyping(() => {
+                const response = botResponses[questionKey];
+                if (response) {
+                    const isHtml = (questionKey === 'contact' || questionKey === 'portfolio');
+                    addBotMessage(response, isHtml);
+                } else {
+                    addBotMessage("❌ عذراً، لم أفهم سؤالك.");
+                }
+            });
+        }
+
+        const buttons = document.querySelectorAll('.option-btn');
+        const buttonQuestions = {
+            'time': '⏱️ كم تستغرق مدة التسليم؟',
+            'services': '🎨 ما هي الخدمات المتاحة؟',
+            'payment': '💳 ما هي طرق الدفع؟',
+            'contact': '📞 كيف يمكنني التواصل معك؟',
+            'portfolio': '🖼️ أين يمكنني رؤية أعمالك السابقة؟'
+        };
+
+        if (buttons.length > 0) {
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const questionKey = button.getAttribute('data-question');
+                    const questionText = buttonQuestions[questionKey];
+                    if (questionKey && questionText) {
+                        handleQuestion(questionKey, questionText);
+                    }
+                });
+            });
+        }
+
+        // ===== Translation Function =====
+        let isTranslated = false;
+
+        function translateText() {
+            const descDiv = document.querySelector('.about-description');
+            const originalText = "I'm a programmer, game developer, and designer with experience creating stunning visual content. I love turning ideas into beautiful designs that tell a story.";
+            const translatedText = "أنا مبرمج، مطور ألعاب، ومصمم. لدي خبرة في إنشاء محتوى بصري مذهل. أحب تحويل الأفكار إلى تصاميم جميلة تحكي قصة.";
+            const btn = document.querySelector('.translate-btn');
+            
+            if (!isTranslated) {
+                descDiv.childNodes.forEach(node => {
+                    if (node.nodeType === Node.TEXT_NODE) {
+                        node.textContent = "";
+                    }
+                });
+                descDiv.insertBefore(document.createTextNode(translatedText + " "), btn);
+                btn.innerHTML = '<i class="fas fa-language"></i> إظهار الأصلي';
+                isTranslated = true;
+            } else {
+                descDiv.childNodes.forEach(node => {
+                    if (node.nodeType === Node.TEXT_NODE) {
+                        node.textContent = "";
+                    }
+                });
+                descDiv.insertBefore(document.createTextNode(originalText + " "), btn);
+                btn.innerHTML = '<i class="fas fa-language"></i> ترجمة';
+                isTranslated = false;
+            }
+        }
+
+        // ===== Start =====
+        window.onload = function() {
+            if (textElements) {
+                typeWriter();
+            }
+            showHome();
+        };
+    </script>
+</body>
+</html>
